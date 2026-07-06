@@ -23,8 +23,8 @@ make fmt vet                                        # gofmt + go vet
 ```
 
 Run flags: `-addr` (default `:8080`), `-index` (`geohash` | `quadtree`, default
-`geohash`). An unknown `-index` value is fatal. The server seeds ~10 SF
-landmarks on startup.
+`geohash`). An unknown `-index` value is fatal. The server seeds 100 Jakarta
+businesses on startup (see cmd/proximity/seed.go).
 
 ## Architecture
 
@@ -76,7 +76,7 @@ brute-force scan.
 
 - **`Service.Create` ignores any client-supplied ID** and assigns a monotonic
   counter. Seed order is deterministic, so the seeded businesses get IDs
-  `"1"`..`"10"` — that's why `GET /v1/businesses/1` returns the Ferry Building.
+  `"1"`..`"100"` — that's why `GET /v1/businesses/1` returns Monas.
 - **Writes must keep repo and index in sync.** Any new mutating path on the
   service has to update both (see how `Create`/`Update`/`Delete` do it);
   `Update` re-`Insert`s into the index to move a point.

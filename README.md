@@ -25,7 +25,7 @@ make run ARGS="-index=quadtree"   # quadtree index
 make run ARGS="-addr=:9090"       # custom port
 ```
 
-The server seeds ~10 San Francisco landmarks on startup (IDs `1`..`10`).
+The server seeds 100 Jakarta businesses on startup (IDs `1`..`100`).
 
 ## Web UI
 
@@ -58,15 +58,15 @@ needs internet access — the Go server itself remains standard library only.
 ### Examples
 
 ```sh
-# Search near downtown SF within 2km
-curl -s 'localhost:8080/v1/search/nearby?latitude=37.7749&longitude=-122.4194&radius=2000'
+# Search near Monas within 2km
+curl -s 'localhost:8080/v1/search/nearby?latitude=-6.1754&longitude=106.8272&radius=2000'
 
 # Fetch a seeded business
 curl -s localhost:8080/v1/businesses/1
 
 # Create a business
 curl -s -XPOST localhost:8080/v1/businesses \
-  -d '{"name":"New Cafe","latitude":37.7750,"longitude":-122.4180}'
+  -d '{"name":"New Cafe","latitude":-6.1760,"longitude":106.8260}'
 ```
 
 ## How search works

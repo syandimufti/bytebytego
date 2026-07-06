@@ -3,7 +3,7 @@
 // UI for the Chapter 1 API, served from the same origin; see internal/httpapi
 // for the wire format.
 
-const DEFAULT_CENTER = [37.788, -122.4075]; // Union Square, middle of the seed data
+const DEFAULT_CENTER = [-6.1754, 106.8272]; // Monas, middle of the seed data
 
 // --- Map -------------------------------------------------------------------
 

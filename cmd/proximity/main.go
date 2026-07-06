@@ -9,13 +9,11 @@ import (
 	"fmt"
 	"log"
 	"net/http"
-	"os"
 	"os/signal"
 	"syscall"
 	"time"
 
 	"bytebytego/internal/business"
-	"bytebytego/internal/geo"
 	"bytebytego/internal/httpapi"
 	"bytebytego/internal/spatial"
 )
@@ -69,27 +67,4 @@ func newIndex(name string) (spatial.Index, error) {
 	default:
 		return nil, fmt.Errorf("unknown index %q (want: geohash or quadtree)", name)
 	}
-}
-
-// seed loads a small cluster of San Francisco landmarks so the API returns data
-// out of the box. Businesses are created in order, so they receive IDs "1".."N".
-func seed(svc *business.Service) {
-	sample := []business.Business{
-		{Name: "Ferry Building", City: "San Francisco", Location: geo.Point{Lat: 37.7955, Lng: -122.3937}},
-		{Name: "Union Square", City: "San Francisco", Location: geo.Point{Lat: 37.7880, Lng: -122.4075}},
-		{Name: "Coit Tower", City: "San Francisco", Location: geo.Point{Lat: 37.8024, Lng: -122.4058}},
-		{Name: "Ghirardelli Square", City: "San Francisco", Location: geo.Point{Lat: 37.8058, Lng: -122.4229}},
-		{Name: "Painted Ladies", City: "San Francisco", Location: geo.Point{Lat: 37.7762, Lng: -122.4327}},
-		{Name: "Golden Gate Park", City: "San Francisco", Location: geo.Point{Lat: 37.7694, Lng: -122.4862}},
-		{Name: "Twin Peaks", City: "San Francisco", Location: geo.Point{Lat: 37.7544, Lng: -122.4477}},
-		{Name: "Oracle Park", City: "San Francisco", Location: geo.Point{Lat: 37.7786, Lng: -122.3893}},
-		{Name: "Palace of Fine Arts", City: "San Francisco", Location: geo.Point{Lat: 37.8029, Lng: -122.4485}},
-		{Name: "Fisherman's Wharf", City: "San Francisco", Location: geo.Point{Lat: 37.8080, Lng: -122.4177}},
-	}
-	for _, b := range sample {
-		if _, err := svc.Create(b); err != nil {
-			log.Printf("proximity: seed %q failed: %v", b.Name, err)
-		}
-	}
-	fmt.Fprintf(os.Stderr, "proximity: seeded %d businesses\n", len(sample))
 }
