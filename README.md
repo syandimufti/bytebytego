@@ -9,6 +9,9 @@ The focus of the chapter — and of this project — is the **geospatial index**
 It lives behind a small interface with two interchangeable implementations
 (geohash and quadtree) selectable at runtime, so you can compare approaches.
 
+This is Chapter 1 of a planned series covering the whole book — see
+[ROADMAP.md](ROADMAP.md) for the plan for Chapters 2–13.
+
 ## Requirements
 
 - Go 1.22+ (uses the `net/http.ServeMux` method+path routing added in 1.22).
