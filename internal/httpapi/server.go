@@ -32,6 +32,9 @@ func (s *Server) routes() {
 	s.mux.HandleFunc("GET /health", func(w http.ResponseWriter, _ *http.Request) {
 		writeJSON(w, http.StatusOK, map[string]string{"status": "ok"})
 	})
+	// Subtree match: ServeMux prefers the more specific patterns above, so
+	// this only catches paths that aren't API routes.
+	s.mux.Handle("GET /", staticHandler())
 }
 
 // ServeHTTP satisfies http.Handler.

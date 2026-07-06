@@ -1,0 +1,79 @@
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  display: flex;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  color: #1f2937;
+}
+
+#sidebar {
+  width: 340px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  border-right: 1px solid #e5e7eb;
+  overflow-y: auto;
+}
+
+#map { flex: 1; height: 100%; }
+#map.crosshair { cursor: crosshair; }
+
+h1 { font-size: 18px; margin: 0 0 4px; }
+h2 { font-size: 14px; margin: 0 0 6px; }
+.tagline { margin: 0; color: #6b7280; }
+
+#controls { display: flex; flex-direction: column; gap: 10px; }
+#controls label { display: flex; flex-direction: column; gap: 4px; }
+#controls input[type="number"] { width: 90px; padding: 4px 6px; }
+
+button {
+  font: inherit;
+  padding: 6px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+}
+button:hover { background: #f3f4f6; }
+#add-toggle.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+
+#form-panel { border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px; }
+#biz-form { display: flex; flex-direction: column; gap: 8px; }
+#biz-form label { display: flex; flex-direction: column; gap: 2px; color: #374151; }
+#biz-form input { padding: 5px 7px; border: 1px solid #d1d5db; border-radius: 5px; font: inherit; }
+#biz-form .row { display: flex; gap: 8px; }
+#biz-form .row label { flex: 1; }
+#f-save { background: #2563eb; color: #fff; border-color: #2563eb; }
+#f-save:hover { background: #1d4ed8; }
+
+#status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  color: #b91c1c;
+}
+#status button { border: none; background: none; color: inherit; font-size: 16px; padding: 0 4px; }
+
+#results { flex: 1; }
+#results-list { list-style: none; margin: 0; padding: 0; }
+#results-list li {
+  padding: 8px 6px;
+  border-bottom: 1px solid #f3f4f6;
+  border-radius: 4px;
+  cursor: pointer;
+}
+#results-list li:hover { background: #f9fafb; }
+.r-name { font-weight: 600; }
+.r-meta { color: #6b7280; font-size: 12.5px; }
+
+.popup { display: flex; flex-direction: column; gap: 4px; min-width: 160px; }
+.popup-actions { display: flex; gap: 6px; margin-top: 4px; }
+.popup-actions button { padding: 3px 8px; font-size: 12.5px; }

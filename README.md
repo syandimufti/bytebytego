@@ -27,6 +27,21 @@ make run ARGS="-addr=:9090"       # custom port
 
 The server seeds ~10 San Francisco landmarks on startup (IDs `1`..`10`).
 
+## Web UI
+
+The binary embeds a small web UI, served at the root:
+
+```
+http://localhost:8080/
+```
+
+Click the map (or drag the pin) to move the search center, adjust the radius
+slider, and see nearby businesses nearest-first. Businesses can also be
+created ("Add business", then click the map), edited, and deleted from marker
+popups. The UI is plain HTML/JS embedded via `embed.FS`; the only runtime
+browser dependency is Leaflet + OpenStreetMap tiles loaded from CDN, so a map
+needs internet access — the Go server itself remains standard library only.
+
 ## API
 
 | Method   | Path                                                   | Description                    |

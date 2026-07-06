@@ -39,7 +39,9 @@ Layered, each `internal/` package depends only on the ones below it:
   `MemRepository` is the in-memory impl), and `Service` (CRUD + search).
 - **`internal/httpapi`** — `Server` (an `http.Handler`), handlers, and JSON
   DTOs. Flat `latitude`/`longitude` in the wire format; the domain uses
-  `geo.Point`.
+  `geo.Point`. Also embeds the web UI (`internal/httpapi/web`, vanilla JS +
+  Leaflet-from-CDN) via `embed.FS`, served at `/` behind a catch-all `GET /`
+  route that never shadows the API patterns.
 - **`cmd/proximity`** — flags, dependency wiring, seed data, graceful shutdown.
 
 ### The one idea that spans files: two-phase search
