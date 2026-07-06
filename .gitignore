@@ -1,0 +1,15 @@
+# Build output (make build -> bin/)
+bin/
+
+# Test and profiling artifacts
+*.test
+*.out
+*.prof
+
+# macOS
+.DS_Store
+
+# Editors
+.idea/
+.vscode/
+*.swp
