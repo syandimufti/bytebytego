@@ -971,9 +971,10 @@ containment argument, truth-vs-derived-store discipline. Those are the
 chapter's actual content — the rest is capacity planning.
 
 **Where to go next:** re-read the chapter's deep-dive section with this code
-open — every diagram now has a function you wrote. Then see
-[ROADMAP.md](../ROADMAP.md): Chapters 2–13 are planned in this same style, and
-Chapter 2 (Nearby Friends) reuses `internal/geo` directly.
+open — every diagram now has a function you wrote. Then continue with the
+[Chapter 2 (Nearby Friends) tutorial](chapter-2-nearbyfriends-tutorial.md) —
+it reuses `internal/geo` directly and turns "within a radius" from a query
+into a live stream. [ROADMAP.md](../ROADMAP.md) plans the chapters after that.
 
 ---
 
@@ -982,5 +983,5 @@ Chapter 2 (Nearby Friends) reuses `internal/geo` directly.
 ```sh
 make fmt vet     # gofmt + go vet, clean
 make test        # every test in the repo
-make build       # bin/proximity
+make build       # every service into bin/ (bin/proximity among them)
 ```

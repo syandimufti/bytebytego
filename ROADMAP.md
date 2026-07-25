@@ -1,8 +1,8 @@
 # Roadmap: Chapters 2–13
 
-Chapter 1 (Proximity Service) is implemented. This document plans the remaining
-chapters of *System Design Interview — An Insider's Guide, Vol. 2* in the same
-style: small, in-memory, standard-library-only Go services, each built around
+Chapters 1 (Proximity Service) and 2 (Nearby Friends) are implemented. This
+document plans the remaining chapters of *System Design Interview — An
+Insider's Guide, Vol. 2* in the same style: small, in-memory, standard-library-only Go services, each built around
 **one teaching crux** the way Chapter 1 is built around the pluggable geospatial
 index. Chapters are implemented one at a time, in book order.
 
@@ -31,7 +31,7 @@ Every chapter must follow the Chapter 1 conventions:
   →400, conflict/insufficient-X→409 or 422).
 - Wire format is flat JSON DTOs in `httpapi`; domain types never leak tags.
 
-## Step 0 — restructure (start of Chapter 2 work)
+## Step 0 — restructure (start of Chapter 2 work) — done
 
 One-time change before any new chapter lands:
 
@@ -44,7 +44,12 @@ One-time change before any new chapter lands:
 
 ---
 
-## Chapter 2 — Nearby Friends (`cmd/nearbyfriends`)
+## Chapter 2 — Nearby Friends (`cmd/nearbyfriends`) — implemented
+
+> Implementation deltas: the seed is Jakarta, not SF (consistent with
+> Chapter 1's demo geography), and a `GET /v1/users` roster endpoint was added
+> for the web UI's user picker — it stands in for the book's existing
+> user/friendship services. Tutorial: docs/chapter-2-nearbyfriends-tutorial.md.
 
 **Crux:** fanout-on-write pub/sub for live location updates, plus an ephemeral
 location cache with TTL for presence. A location update is published to each

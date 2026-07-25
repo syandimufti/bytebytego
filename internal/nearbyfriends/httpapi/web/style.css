@@ -1,0 +1,79 @@
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  display: flex;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  color: #1f2937;
+}
+
+#sidebar {
+  width: 340px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  border-right: 1px solid #e5e7eb;
+  overflow-y: auto;
+}
+
+#map { flex: 1; height: 100%; }
+
+h1 { font-size: 18px; margin: 0 0 4px; display: flex; align-items: center; gap: 8px; }
+h2 { font-size: 14px; margin: 0 0 6px; }
+.tagline { margin: 0; color: #6b7280; }
+
+#conn-state {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+#conn-state.live { background: #dcfce7; color: #15803d; }
+#conn-state.reconnecting { background: #fef3c7; color: #b45309; }
+#conn-state.off { background: #f3f4f6; color: #6b7280; }
+
+#controls { display: flex; flex-direction: column; gap: 10px; }
+#controls label { display: flex; flex-direction: column; gap: 4px; }
+#controls select { padding: 5px 7px; border: 1px solid #d1d5db; border-radius: 5px; font: inherit; }
+
+button {
+  font: inherit;
+  padding: 6px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+}
+button:hover { background: #f3f4f6; }
+#sim-toggle.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+
+#status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  color: #b91c1c;
+}
+#status button { border: none; background: none; color: inherit; font-size: 16px; padding: 0 4px; }
+
+#friends { flex: 1; }
+#friends-list { list-style: none; margin: 0; padding: 0; }
+#friends-list li {
+  padding: 8px 6px;
+  border-bottom: 1px solid #f3f4f6;
+  border-radius: 4px;
+  cursor: pointer;
+}
+#friends-list li:hover { background: #f9fafb; }
+#friends-list li.offline { opacity: 0.5; cursor: default; }
+#friends-list li.out-of-range { opacity: 0.6; }
+.r-name { font-weight: 600; }
+.r-meta { color: #6b7280; font-size: 12.5px; }

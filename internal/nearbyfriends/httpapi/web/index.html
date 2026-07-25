@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nearby Friends</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside id="sidebar">
+    <header>
+      <h1>Nearby Friends <span id="conn-state" class="off">off</span></h1>
+      <p class="tagline">Pick who you are, then drag your pin. Friends move live.</p>
+    </header>
+
+    <section id="controls">
+      <label>You are
+        <select id="user-picker"></select>
+      </label>
+      <label>Radius: <span id="radius-label"></span>
+        <input type="range" id="radius" min="500" max="20000" step="500" value="8000">
+      </label>
+      <button id="sim-toggle" type="button">▶ Simulate friends</button>
+    </section>
+
+    <div id="status" hidden>
+      <span id="status-text"></span>
+      <button id="status-close" type="button" aria-label="Dismiss">×</button>
+    </div>
+
+    <section id="friends">
+      <h2 id="friends-title">Friends</h2>
+      <ul id="friends-list"></ul>
+    </section>
+  </aside>
+
+  <div id="map"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="app.js"></script>
+</body>
+</html>
