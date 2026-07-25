@@ -7,7 +7,7 @@ import (
 	"sync/atomic"
 
 	"bytebytego/internal/geo"
-	"bytebytego/internal/spatial"
+	"bytebytego/internal/proximity/spatial"
 )
 
 // ErrInvalidLocation is returned when a business location is out of range.

@@ -13,9 +13,9 @@ import (
 	"syscall"
 	"time"
 
-	"bytebytego/internal/business"
-	"bytebytego/internal/httpapi"
-	"bytebytego/internal/spatial"
+	"bytebytego/internal/proximity/business"
+	"bytebytego/internal/proximity/httpapi"
+	"bytebytego/internal/proximity/spatial"
 )
 
 func main() {

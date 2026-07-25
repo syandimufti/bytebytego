@@ -97,7 +97,7 @@ make fmt vet                                      # format + static analysis
 ```
 cmd/proximity      entrypoint: flags, seed, HTTP server
 internal/geo       Point, haversine distance, geohash encode/neighbors
-internal/spatial   Index interface + GeohashIndex, QuadtreeIndex
-internal/business  domain model, repository, service (CRUD + search)
-internal/httpapi   HTTP handlers, JSON DTOs, routing
+internal/proximity/spatial   Index interface + GeohashIndex, QuadtreeIndex
+internal/proximity/business  domain model, repository, service (CRUD + search)
+internal/proximity/httpapi   HTTP handlers, JSON DTOs, routing
 ```

@@ -5,8 +5,8 @@ import (
 	"log"
 	"os"
 
-	"bytebytego/internal/business"
 	"bytebytego/internal/geo"
+	"bytebytego/internal/proximity/business"
 )
 
 // seed loads 100 Jakarta businesses so the API returns data out of the box.

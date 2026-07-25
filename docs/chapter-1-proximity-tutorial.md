@@ -63,9 +63,9 @@ A Go module with the layered layout the rest of the tutorial fills in. Each
 
 ```
 cmd/proximity      entrypoint: flags, wiring, seed data       (Step 11)
-internal/httpapi   HTTP handlers, JSON DTOs, routing          (Step 10)
-internal/business  domain model, repository, service          (Steps 8–9)
-internal/spatial   Index interface + two implementations      (Steps 4–7)
+internal/proximity/httpapi   HTTP handlers, JSON DTOs, routing          (Step 10)
+internal/proximity/business  domain model, repository, service          (Steps 8–9)
+internal/proximity/spatial   Index interface + two implementations      (Steps 4–7)
 internal/geo       Point, distance, geohash — pure functions  (Steps 1–3)
 ```
 
@@ -74,7 +74,7 @@ Set it up (the module name matters — the imports in every later step use it):
 ```sh
 mkdir proximity && cd proximity
 go mod init bytebytego
-mkdir -p cmd/proximity internal/geo internal/spatial internal/business internal/httpapi
+mkdir -p cmd/proximity internal/geo internal/proximity/spatial internal/proximity/business internal/proximity/httpapi
 ```
 
 Copy the `Makefile` from the repo root — it's five one-line targets (`build`,
@@ -161,7 +161,7 @@ go test ./internal/geo -run 'TestDistanceMeters|TestDistanceSymmetric|TestPointV
 
 ## Step 2 — The naive design: brute-force scan
 
-**Reference:** `bruteForceWithinPoints` in `internal/spatial/quadtree_test.go`
+**Reference:** `bruteForceWithinPoints` in `internal/proximity/spatial/quadtree_test.go`
 
 ### Book concept
 
@@ -303,7 +303,7 @@ go test ./internal/geo -run 'TestEncode|TestAdjacentRoundTrip|TestNeighbors' -v
 
 ## Step 4 — The `Index` interface: the contract that makes indexes pluggable
 
-**Reference:** `internal/spatial/index.go`
+**Reference:** `internal/proximity/spatial/index.go`
 
 ### Book concept
 
@@ -325,7 +325,7 @@ contract is a valid index — which is exactly why they're swappable.
 
 ### What you build
 
-`internal/spatial/index.go` — the whole file is one interface, and the doc
+`internal/proximity/spatial/index.go` — the whole file is one interface, and the doc
 comments *are* the design:
 
 ```go
@@ -365,7 +365,7 @@ results, only on performance.
 
 ## Step 5 — `GeohashIndex`: proximity search as map lookups
 
-**Reference:** `internal/spatial/geohash.go`
+**Reference:** `internal/proximity/spatial/geohash.go`
 
 ### Book concept
 
@@ -387,7 +387,7 @@ Two decisions to translate:
 
 ### What you build
 
-`internal/spatial/geohash.go`. The in-memory analog of the book's table is a
+`internal/proximity/spatial/geohash.go`. The in-memory analog of the book's table is a
 map per precision: `grid[precision][prefix] = set of ids`.
 
 ```go
@@ -429,7 +429,7 @@ The three methods:
 
 - **`Insert`** — remove any old entry for the ID (using the `points` map, so
   moves work), then add the ID to its bucket at every precision 1–9. See
-  `internal/spatial/geohash.go:60`.
+  `internal/proximity/spatial/geohash.go:60`.
 - **`Delete`** — look up the stored point (don't trust caller coordinates —
   they may be stale) and delete the ID from all 9 buckets.
 - **`Nearby`** — the payoff, a handful of map reads:
@@ -461,21 +461,21 @@ func (g *GeohashIndex) Nearby(center geo.Point, radiusMeters float64) []string {
 An `RWMutex` (many concurrent readers, exclusive writers) matches the
 workload from Step 0: thousands of reads per second, rare writes.
 
-Tests (`internal/spatial/geohash_test.go`): no-false-negatives against the
+Tests (`internal/proximity/spatial/geohash_test.go`): no-false-negatives against the
 brute force from Step 2, distant points excluded after refinement, re-`Insert`
 moves an ID, and `precisionForRadius` spot checks.
 
 ### Checkpoint
 
 ```sh
-go test ./internal/spatial -run 'TestGeohash|TestPrecisionForRadius' -v
+go test ./internal/proximity/spatial -run 'TestGeohash|TestPrecisionForRadius' -v
 ```
 
 ---
 
 ## Step 6 — `QuadtreeIndex`: the tree-based alternative
 
-**Reference:** `internal/spatial/quadtree.go`
+**Reference:** `internal/proximity/spatial/quadtree.go`
 
 ### Book concept
 
@@ -491,7 +491,7 @@ insert.
 
 ### What you build
 
-`internal/spatial/quadtree.go`, in two halves.
+`internal/proximity/spatial/quadtree.go`, in two halves.
 
 **The tree itself** — plain single-threaded structure:
 
@@ -553,21 +553,21 @@ The book's third option, **Google S2** (space-filling Hilbert curve over the
 sphere), is worth reading but not implemented here — after this step you'll
 recognize it as just another `Index`.
 
-Tests (`internal/spatial/quadtree_test.go`): subdivision actually happens under
+Tests (`internal/proximity/spatial/quadtree_test.go`): subdivision actually happens under
 load yet queries stay correct, moves and deletes work, and the bounding box
 contains the circle's extreme points at high latitude.
 
 ### Checkpoint
 
 ```sh
-go test ./internal/spatial -run 'TestQuadtree|TestBoundingBox' -v
+go test ./internal/proximity/spatial -run 'TestQuadtree|TestBoundingBox' -v
 ```
 
 ---
 
 ## Step 7 — The parity test: proving the indexes are interchangeable
 
-**Reference:** `TestIndexParity` in `internal/spatial/quadtree_test.go`
+**Reference:** `TestIndexParity` in `internal/proximity/spatial/quadtree_test.go`
 
 ### Book concept
 
@@ -623,14 +623,14 @@ contractual. Keep that pattern for any index you add later.
 ### Checkpoint
 
 ```sh
-make test-one PKG=./internal/spatial RUN=TestIndexParity
+make test-one PKG=./internal/proximity/spatial RUN=TestIndexParity
 ```
 
 ---
 
 ## Step 8 — The business domain: model and repository
 
-**Reference:** `internal/business/model.go`, `internal/business/repository.go`
+**Reference:** `internal/proximity/business/model.go`, `internal/proximity/business/repository.go`
 
 ### Book concept
 
@@ -647,7 +647,7 @@ it's why index staleness is tolerable but repository loss is not.
 
 ### What you build
 
-**`internal/business/model.go`** — the entity, deliberately free of JSON tags
+**`internal/proximity/business/model.go`** — the entity, deliberately free of JSON tags
 (the wire format is the HTTP layer's job, Step 10):
 
 ```go
@@ -669,7 +669,7 @@ type SearchResult struct {
 }
 ```
 
-**`internal/business/repository.go`** — the source of truth behind an
+**`internal/proximity/business/repository.go`** — the source of truth behind an
 interface, with sentinel errors the HTTP layer will map to status codes:
 
 ```go
@@ -694,14 +694,14 @@ Postgres-backed repository later would touch no other package.
 ### Checkpoint
 
 ```sh
-go build ./internal/business
+go build ./internal/proximity/business
 ```
 
 ---
 
 ## Step 9 — The service: CRUD + two-phase search
 
-**Reference:** `internal/business/service.go`
+**Reference:** `internal/proximity/business/service.go`
 
 ### Book concept
 
@@ -716,7 +716,7 @@ updates, we do inline).
 
 ### What you build
 
-`internal/business/service.go`:
+`internal/proximity/business/service.go`:
 
 ```go
 // Service coordinates the repository (source of truth) and the spatial index
@@ -776,21 +776,21 @@ Broad phase → hydrate by ID → exact filter → rank nearest-first → cap. T
 one function is the book's entire read path in miniature; because the exact
 check lives *only* here, the two indexes cannot produce different results.
 
-Tests (`internal/business/service_test.go`): ID assignment, update moves the
+Tests (`internal/proximity/business/service_test.go`): ID assignment, update moves the
 pin in the index, delete removes from both stores, search ordering/filtering
 against known distances, limit, and validation errors.
 
 ### Checkpoint
 
 ```sh
-go test ./internal/business -v
+go test ./internal/proximity/business -v
 ```
 
 ---
 
 ## Step 10 — The HTTP API
 
-**Reference:** `internal/httpapi/` (`server.go`, `search.go`, `businesses.go`)
+**Reference:** `internal/proximity/httpapi/` (`server.go`, `search.go`, `businesses.go`)
 
 ### Book concept
 
@@ -807,7 +807,7 @@ REST CRUD on `/v1/businesses`. Coordinates travel **flat** in the JSON
 
 ### What you build
 
-Three files in `internal/httpapi`:
+Three files in `internal/proximity/httpapi`:
 
 **`server.go`** — a `Server` wrapping the service and a `ServeMux`, using Go
 1.22 method+path patterns (no third-party router):
@@ -854,14 +854,14 @@ Every future sentinel error gets its mapping here and nowhere else.
  "longitude": 106.8272, "distance_meters": 0}, ...]}
 ```
 
-Tests (`internal/httpapi/server_test.go`) drive the full stack in-process with
+Tests (`internal/proximity/httpapi/server_test.go`) drive the full stack in-process with
 `httptest` — create-then-get round trip, 404/400 mappings, search ordering over
 HTTP.
 
 ### Checkpoint
 
 ```sh
-go test ./internal/httpapi -run 'TestCreateAndGet|TestSearchNearby|TestGetNotFound' -v
+go test ./internal/proximity/httpapi -run 'TestCreateAndGet|TestSearchNearby|TestGetNotFound' -v
 ```
 
 ---
@@ -928,7 +928,7 @@ thesis, observable with `curl`.
 
 ## Step 12 — (Optional) the embedded web UI
 
-**Reference:** `internal/httpapi/static.go`, `internal/httpapi/web/`
+**Reference:** `internal/proximity/httpapi/static.go`, `internal/proximity/httpapi/web/`
 
 Not part of the book's design, but it makes the system tangible: a Leaflet map
 where you drag a pin and watch the nearby set change. Two Go techniques worth
@@ -939,7 +939,7 @@ having:
 - **Route precedence**: the UI is served by `s.mux.Handle("GET /", staticHandler())`
   registered *alongside* the API routes. Go 1.22's mux prefers more specific
   patterns, so `GET /` catches only what no API pattern matched —
-  `TestStaticDoesNotShadowAPI` in `internal/httpapi/static_test.go` pins that
+  `TestStaticDoesNotShadowAPI` in `internal/proximity/httpapi/static_test.go` pins that
   behavior down.
 
 The UI itself (`web/app.js`) is vanilla JS calling the Step 10 endpoints;

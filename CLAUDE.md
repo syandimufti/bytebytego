@@ -18,7 +18,7 @@ make build                                        # -> bin/proximity
 make run                                           # serve on :8080 (geohash)
 make run ARGS="-index=quadtree -addr=:9090"        # flags via ARGS
 make test                                          # all tests
-make test-one PKG=./internal/spatial RUN=TestIndexParity   # a single test
+make test-one PKG=./internal/proximity/spatial RUN=TestIndexParity   # a single test
 make fmt vet                                        # gofmt + go vet
 ```
 
@@ -33,20 +33,20 @@ Layered, each `internal/` package depends only on the ones below it:
 - **`internal/geo`** — stateless primitives: `Point`, `DistanceMeters`
   (haversine, the single source of truth for exact distance), and geohash
   `Encode`/`Neighbors`.
-- **`internal/spatial`** — the `Index` interface (`Insert`/`Delete`/`Nearby`)
+- **`internal/proximity/spatial`** — the `Index` interface (`Insert`/`Delete`/`Nearby`)
   plus `GeohashIndex` and `QuadtreeIndex`.
-- **`internal/business`** — `Business` model, `Repository` (source of truth;
+- **`internal/proximity/business`** — `Business` model, `Repository` (source of truth;
   `MemRepository` is the in-memory impl), and `Service` (CRUD + search).
-- **`internal/httpapi`** — `Server` (an `http.Handler`), handlers, and JSON
+- **`internal/proximity/httpapi`** — `Server` (an `http.Handler`), handlers, and JSON
   DTOs. Flat `latitude`/`longitude` in the wire format; the domain uses
-  `geo.Point`. Also embeds the web UI (`internal/httpapi/web`, vanilla JS +
+  `geo.Point`. Also embeds the web UI (`internal/proximity/httpapi/web`, vanilla JS +
   Leaflet-from-CDN) via `embed.FS`, served at `/` behind a catch-all `GET /`
   route that never shadows the API patterns.
 - **`cmd/proximity`** — flags, dependency wiring, seed data, graceful shutdown.
 
 ### The one idea that spans files: two-phase search
 
-`Service.Search` (internal/business/service.go) is the crux and it's why the
+`Service.Search` (internal/proximity/business/service.go) is the crux and it's why the
 `Index` interface is shaped the way it is:
 
 1. **Broad phase** — `Index.Nearby(center, radius)` returns candidate IDs. The
@@ -58,7 +58,7 @@ Layered, each `internal/` package depends only on the ones below it:
 Because the narrow phase (the exact distance check) lives only in the service,
 the two index implementations are fully interchangeable — swapping them changes
 performance, never results. The parity test (`TestIndexParity` in
-internal/spatial) locks this in: both indexes, after refining, must equal a
+internal/proximity/spatial) locks this in: both indexes, after refining, must equal a
 brute-force scan.
 
 ### How each index upholds the "no false negatives" contract
@@ -81,7 +81,7 @@ brute-force scan.
   service has to update both (see how `Create`/`Update`/`Delete` do it);
   `Update` re-`Insert`s into the index to move a point.
 - Domain errors are mapped to HTTP status in `writeServiceError`
-  (internal/httpapi/businesses.go): `ErrNotFound`→404,
+  (internal/proximity/httpapi/businesses.go): `ErrNotFound`→404,
   `ErrInvalidLocation`/`ErrInvalidSearch`→400. Add new sentinels there.
 - Index correctness tests assert against a brute-force baseline rather than
   hardcoded candidate sets — keep that pattern when adding index behavior, since

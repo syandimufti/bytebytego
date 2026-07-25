@@ -1,16 +1,23 @@
-.PHONY: build run test test-one fmt vet tidy clean
+.PHONY: build run test test-race test-one fmt vet tidy clean
 
-BIN := bin/proximity
-PKG := ./cmd/proximity
+# Service to run: make run SVC=nearbyfriends ARGS="-ttl=5m"
+SVC ?= proximity
 
-build: ## Compile the server binary into bin/
-	go build -o $(BIN) $(PKG)
+build: ## Build every service in cmd/ into bin/
+	@for dir in cmd/*/; do \
+		svc=$$(basename $$dir); \
+		echo "building bin/$$svc"; \
+		go build -o bin/$$svc ./cmd/$$svc || exit 1; \
+	done
 
-run: ## Run the server (override flags via ARGS, e.g. make run ARGS="-index=quadtree")
-	go run $(PKG) $(ARGS)
+run: ## Run one service (choose with SVC=, flags via ARGS=)
+	go run ./cmd/$(SVC) $(ARGS)
 
 test: ## Run all tests
 	go test ./...
+
+test-race: ## Run all tests with the race detector
+	go test -race ./...
 
 # Run a single test: make test-one PKG=./internal/geo RUN=TestEncode
 test-one:

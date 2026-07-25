@@ -5,8 +5,8 @@ import (
 	"errors"
 	"net/http"
 
-	"bytebytego/internal/business"
 	"bytebytego/internal/geo"
+	"bytebytego/internal/proximity/business"
 )
 
 // businessRequest is the JSON body for create/update. Coordinates are flat to

@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"bytebytego/internal/business"
-	"bytebytego/internal/spatial"
+	"bytebytego/internal/proximity/business"
+	"bytebytego/internal/proximity/spatial"
 )
 
 func newTestServer() *Server {

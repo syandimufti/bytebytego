@@ -5,7 +5,7 @@ import (
 	"testing"
 
 	"bytebytego/internal/geo"
-	"bytebytego/internal/spatial"
+	"bytebytego/internal/proximity/spatial"
 )
 
 func newTestService() *Service {

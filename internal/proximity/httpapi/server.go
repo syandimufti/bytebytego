@@ -7,7 +7,7 @@ import (
 	"encoding/json"
 	"net/http"
 
-	"bytebytego/internal/business"
+	"bytebytego/internal/proximity/business"
 )
 
 // Server adapts a business.Service to HTTP handlers.
