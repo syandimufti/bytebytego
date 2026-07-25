@@ -12,6 +12,10 @@ It lives behind a small interface with two interchangeable implementations
 This is Chapter 1 of a planned series covering the whole book — see
 [ROADMAP.md](ROADMAP.md) for the plan for Chapters 2–13.
 
+Want to learn by rebuilding it yourself? Follow the step-by-step tutorial in
+[docs/chapter-1-proximity-tutorial.md](docs/chapter-1-proximity-tutorial.md),
+which maps every build step back to the book's Chapter 1 concepts.
+
 ## Requirements
 
 - Go 1.22+ (uses the `net/http.ServeMux` method+path routing added in 1.22).
