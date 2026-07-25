@@ -31,6 +31,8 @@ make test                                          # all tests
 make test-race                                     # with the race detector
 make test-one PKG=./internal/proximity/spatial RUN=TestIndexParity   # a single test
 make fmt vet                                        # gofmt + go vet
+make build-linux                                   # static linux binaries (GOARCH=amd64|arm64)
+make deploy                                        # ship to a VPS (docs/deploy.md; needs deploy/config.env)
 ```
 
 Proximity flags: `-addr` (default `:8080`), `-index` (`geohash` | `quadtree`,

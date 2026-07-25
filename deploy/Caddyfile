@@ -1,0 +1,15 @@
+{
+	email __CADDY_EMAIL__
+}
+
+__PROXIMITY_DOMAIN__ {
+	reverse_proxy 127.0.0.1:8081
+}
+
+__FRIENDS_DOMAIN__ {
+	reverse_proxy 127.0.0.1:8082 {
+		# SSE: Caddy auto-disables buffering for text/event-stream;
+		# this makes that explicit.
+		flush_interval -1
+	}
+}

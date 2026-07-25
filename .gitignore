@@ -1,6 +1,9 @@
 # Build output (make build -> bin/)
 bin/
 
+# Per-user deploy config (copy deploy/config.env.example)
+deploy/config.env
+
 # Test and profiling artifacts
 *.test
 *.out

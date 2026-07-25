@@ -1,0 +1,23 @@
+[Unit]
+Description=Nearby Friends service (live friend locations over SSE)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/opt/bytebytego/bin/nearbyfriends -addr 127.0.0.1:8082 -ttl 10m -radius 8000
+DynamicUser=yes
+Restart=on-failure
+RestartSec=2
+# Binary handles SIGTERM with a 5s internal graceful shutdown (BaseContext
+# cancels live SSE streams); give it headroom before systemd SIGKILLs.
+TimeoutStopSec=10
+# Modest extra hardening on top of what DynamicUser= implies.
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target

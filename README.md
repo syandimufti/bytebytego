@@ -121,6 +121,11 @@ make fmt vet                                     # format + static analysis
 make build                                       # every service into bin/
 ```
 
+## Deploy
+
+`make deploy` cross-compiles both services and ships them to a VPS behind
+Caddy with automatic HTTPS — see [docs/deploy.md](docs/deploy.md).
+
 ## Layout
 
 ```
@@ -134,5 +139,6 @@ internal/nearbyfriends/pubsub    generic in-memory pub/sub hub
 internal/nearbyfriends/presence  TTL location cache (online = fresh data)
 internal/nearbyfriends/friends   users, friendship graph, fan-out service
 internal/nearbyfriends/httpapi   HTTP + SSE handlers, embedded web UI
-docs/                         per-chapter build-it-yourself tutorials
+docs/                         tutorials per chapter + VPS deploy guide
+deploy/                       deploy script, systemd units, Caddyfile
 ```
