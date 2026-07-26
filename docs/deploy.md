@@ -115,8 +115,9 @@ The script:
 4. Installs binaries into `/opt/bytebytego/bin/` (written to a `.new` name
    then `mv`'d over the old one, so a running binary is never truncated),
    installs the units, `daemon-reload`s, enables and restarts both services.
-5. Installs `/etc/caddy/Caddyfile`, validates it, and reloads Caddy
-   (a reload, not a restart — existing connections survive).
+5. Installs `/etc/caddy/Caddyfile`, validates it, and reloads Caddy if it's
+   running (a reload, not a restart — existing connections survive) or
+   starts it if it isn't.
 6. Smoke-checks `GET /health` on both loopback ports and confirms all three
    units are active.
 
@@ -188,6 +189,7 @@ journalctl -u caddy -f
 |---|---|
 | Browser shows a TLS error; `journalctl -u caddy` logs ACME failures | DNS hasn't propagated to the VPS IP yet, or port 80 is blocked (check `ufw status`). |
 | Unit fails with `bind: address already in use` | The `-addr` flag was removed from a unit file (both services default to `:8080`, colliding), or another process holds the port — `ss -ltnp \| grep 808`. |
+| Deploy fails with `caddy.service is not active, cannot reload` | Caddy is installed but stopped. The script now starts it automatically; on older script versions run `systemctl enable --now caddy` on the VPS. Find out why it was down with `journalctl -u caddy -n 50`. |
 | Caddy returns 502 | The backing service is down — `systemctl status` it and read its journal. |
 | SSE stream connects but events never arrive | A proxy in front is buffering. With the shipped Caddyfile this shouldn't happen (`flush_interval -1`); check any CDN/LB you've added in front of Caddy. |
 | Service exits killed by a signal with nothing in its log | A systemd hardening directive is blocking something a code change now needs. Comment out the lines under "extra hardening" in the unit file one at a time to isolate. |

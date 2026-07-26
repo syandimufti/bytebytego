@@ -75,7 +75,8 @@ if ! command -v caddy >/dev/null 2>&1; then
 fi
 $SUDO install -m0644 "$REMOTE_TMP/Caddyfile" /etc/caddy/Caddyfile
 $SUDO caddy validate --config /etc/caddy/Caddyfile
-$SUDO systemctl reload caddy
+$SUDO systemctl enable caddy
+$SUDO systemctl reload-or-restart caddy
 
 rm -rf "$REMOTE_TMP"
 
